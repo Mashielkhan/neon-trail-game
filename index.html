@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Neon Trail</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game-area" aria-label="Neon Trail game">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Neon Trail</p>
+            <h1 id="levelName">Level 1: Circuit Run</h1>
+          </div>
+          <div class="stats" aria-label="Game stats">
+            <span><strong id="score">0</strong> pts</span>
+            <span><strong id="combo">1x</strong> combo</span>
+            <span><strong id="lives">3</strong> lives</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="640" aria-label="Neon Trail playfield"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-panel">
+              <p id="overlayKicker" class="eyebrow">Ready</p>
+              <h2 id="overlayTitle">Ignite the trail</h2>
+              <p id="overlayText">Collect cores, avoid hazards, and complete each level objective.</p>
+              <button id="primaryAction" class="primary-button" type="button">Start Run</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row" aria-label="Game controls">
+          <button id="pauseButton" type="button">Pause</button>
+          <button id="restartButton" type="button">Restart</button>
+          <button id="muteButton" type="button">Sound On</button>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Progress and challenges">
+        <section>
+          <div class="panel-heading">
+            <h2>Objective</h2>
+            <span id="levelBadge">1 / 6</span>
+          </div>
+          <p id="objective">Collect 8 cores before time runs out.</p>
+          <div class="meter" aria-label="Objective progress">
+            <span id="objectiveMeter"></span>
+          </div>
+          <div class="mini-stats">
+            <span>Time <strong id="timer">60</strong></span>
+            <span>Cores <strong id="cores">0</strong></span>
+            <span>Best <strong id="bestScore">0</strong></span>
+          </div>
+        </section>
+
+        <section>
+          <div class="panel-heading">
+            <h2>Challenges</h2>
+            <span id="challengeCount">0 / 3</span>
+          </div>
+          <ul id="challengeList" class="challenge-list"></ul>
+        </section>
+
+        <section>
+          <div class="panel-heading">
+            <h2>Powerups</h2>
+          </div>
+          <div class="power-grid">
+            <span><i class="swatch shield"></i> Shield</span>
+            <span><i class="swatch boost"></i> Boost</span>
+            <span><i class="swatch magnet"></i> Magnet</span>
+            <span><i class="swatch slow"></i> Slow</span>
+          </div>
+        </section>
+
+        <section>
+          <div class="panel-heading">
+            <h2>Levels</h2>
+          </div>
+          <div id="levelSelect" class="level-select"></div>
+        </section>
+      </aside>
+    </main>
+
+    <div class="mobile-pad" aria-label="Touch movement controls">
+      <button data-dir="up" type="button">Up</button>
+      <button data-dir="left" type="button">Left</button>
+      <button data-dir="right" type="button">Right</button>
+      <button data-dir="down" type="button">Down</button>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
